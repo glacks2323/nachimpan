@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>나침반</title>
+<meta name="description" content="나침반 · 우리의 독서 방향 — 독서모임의 이번 모임 책, 밑줄과 생각, 독서 나침반, 서재 식구들을 한 곳에서." />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/png" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="theme-color" content="#D94826" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="나침반" />
+<meta name="mobile-web-app-capable" content="yes" />
+<style>
+/* ==========================================================================
+   Three things this could be:
+   1. Cream paper notebook (too plain)
+   2. Dark green library lamp desk
+   3. Autumn hardcover book & bookmark tabs on a warm chestnut table
+   Chosen: #3 — Autumn hardcover book (#8F3420) & bookmark tabs on warm
+   autumn linen/chestnut (#EFE4D4 / dark #15110E).
+   ========================================================================== */
+:root {
+  --table: #FEF5DC;
+  --table-grad: linear-gradient(180deg, #FEF7DC 0%, #FDE8D4 52%, #FADCD9 100%);
+  --page: rgba(255, 255, 255, 0.92);         /* 은은하게 비치는 순백 카드 */
+  --fill: #F9F2EC;         /* 연한 가을 웜 보조 칸 */
+  --line: rgba(180, 83, 9, 0.08);
+  --ink: #1C1917;
+  --quiet: #78716C;
+  --cover: #D94826;
+  --cover-deep: #B91C1C;
+  --on-cover: #FFFFFF;
+  --leaf-grad: linear-gradient(135deg, #EAB308 0%, #EA580C 50%, #C81E32 100%);
+  --leaf-soft: linear-gradient(135deg, #FEF08A 0%, #FED7AA 52%, #FECACA 100%);
+  --accent: #991B1B;
+  --amber: #EAB308;
+  --olive: #EA580C;
+  --plum: #DC2626;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --table: #1A1410;
+    --table-grad: linear-gradient(180deg, #1E1710 0%, #221612 52%, #241315 100%);
+    --page: rgba(34, 28, 25, 0.92);
+    --fill: #2E2520;
+    --line: rgba(255, 255, 255, 0.08);
+    --ink: #F5F5F4;
+    --quiet: #A8A29E;
+    --cover: #EA580C;
+    --cover-deep: #DC2626;
+    --on-cover: #FFFFFF;
+    --leaf-grad: linear-gradient(135deg, #CA8A04 0%, #EA580C 50%, #B91C1C 100%);
+    --leaf-soft: linear-gradient(135deg, rgba(234,179,8,0.22) 0%, rgba(234,88,12,0.22) 52%, rgba(220,38,38,0.22) 100%);
+    --accent: #7F1D1D;
+    --amber: #FACC15;
+    --olive: #FB923C;
+    --plum: #F87171;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--table); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--table-grad);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom: calc(36px + var(--safe-b));
+}
+h1, h2, h3, p { margin: 0; }
+button, input, textarea {
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+button { cursor: pointer; }
+button:active { transform: scale(0.97); }
+
+/* Top Bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding-top: var(--safe-t);
+  background: rgba(254, 247, 220, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+@media (prefers-color-scheme: dark) {
+  .topbar {
+    background: rgba(30, 23, 16, 0.82);
+  }
+}
+.topbar-in {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 14px 16px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.brand-name {
+  font-family: Hahmlet, Pretendard, serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.brand-season {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cover);
+}
+@media (prefers-color-scheme: dark) {
+  .brand-season { color: var(--amber); }
+}
+
+.mode-pill {
+  display: inline-flex;
+  background: var(--fill);
+  padding: 3px;
+  border-radius: 999px;
+}
+.mode-btn {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--quiet);
+  transition: background 0.15s, color 0.15s;
+}
+.mode-btn[aria-pressed="true"] {
+  background: var(--cover);
+  color: var(--on-cover);
+}
+
+/* Bookmark Tabs (색다른 책갈피 카테고리) */
+.bookmarks {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2px 16px 12px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.bookmarks::-webkit-scrollbar { display: none; }
+.bm {
+  flex: none;
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: var(--page);
+  border: 1px solid var(--line);
+  color: var(--quiet);
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s, color 0.15s;
+}
+.bm[aria-selected="true"] {
+  background: var(--leaf-grad);
+  border-color: transparent;
+  color: #FFFFFF;
+}
+
+/* Main */
+.main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Autumn Leaf Gradient Book Hero */
+.book-cover {
+  position: relative;
+  background: var(--leaf-grad);
+  color: var(--on-cover);
+  border-radius: 22px;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+.book-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.22);
+  color: #FFFFFF;
+}
+.book-title {
+  font-family: Hahmlet, Pretendard, serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.book-author {
+  font-size: 14px;
+  opacity: 0.85;
+}
+.book-meta {
+  background: rgba(24, 15, 10, 0.22);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.book-meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.book-meta-k {
+  font-size: 11.5px;
+  font-weight: 700;
+  opacity: 0.72;
+}
+.book-meta-v {
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+/* Sheet Page */
+.sheet {
+  background: var(--page);
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sheet-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--cover);
+}
+@media (prefers-color-scheme: dark) {
+  .sheet-label { color: var(--amber); }
+}
+.sheet-title {
+  font-family: Hahmlet, Pretendard, serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.muted {
+  color: var(--quiet);
+  font-size: 14px;
+}
+
+/* Interactive Question Deck */
+.q-deck {
+  background: var(--fill);
+  border-radius: 16px;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  cursor: pointer;
+}
+.q-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--cover);
+}
+@media (prefers-color-scheme: dark) {
+  .q-top { color: var(--amber); }
+}
+.q-body {
+  font-family: Hahmlet, Pretendard, serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.q-hint {
+  font-size: 12.5px;
+  color: var(--quiet);
+  font-weight: 600;
+}
+
+/* Remind Ribbon */
+.ribbon {
+  background: var(--leaf-soft);
+  border-radius: 16px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ribbon-txt {
+  font-size: 14px;
+  font-weight: 600;
+}
+.ribbon-x {
+  min-width: 40px;
+  min-height: 40px;
+  font-size: 18px;
+  color: var(--quiet);
+  display: grid;
+  place-items: center;
+}
+
+/* Insight / Speech blocks */
+.block {
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.block-k {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--quiet);
+}
+.block-title {
+  font-size: 15.5px;
+  font-weight: 700;
+}
+.block-v {
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+/* Member selector chips */
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--page);
+  color: var(--quiet);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.chip[aria-selected="true"] {
+  background: var(--cover);
+  color: var(--on-cover);
+}
+
+/* Compass SVG */
+.compass-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+}
+.compass-svg {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+}
+.legend-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.legend-item {
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.legend-val {
+  font-weight: 700;
+  color: var(--cover);
+}
+@media (prefers-color-scheme: dark) {
+  .legend-val { color: var(--amber); }
+}
+
+/* Members Grid */
+.member-card {
+  background: var(--page);
+  border-radius: 20px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.member-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.member-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--fill);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  flex: none;
+}
+.member-title-wrap {
+  flex: 1;
+  min-width: 0;
+}
+.member-name {
+  font-size: 16.5px;
+  font-weight: 700;
+}
+.member-sub {
+  font-size: 13px;
+  color: var(--quiet);
+}
+.stamps {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.stamp {
+  background: var(--fill);
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Forms & Buttons */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.field label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--quiet);
+}
+.input, .textarea {
+  width: 100%;
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 15px;
+  color: var(--ink);
+}
+.textarea {
+  min-height: 82px;
+  resize: vertical;
+  line-height: 1.5;
+}
+.input:focus, .textarea:focus {
+  outline: 2px solid var(--cover);
+  outline-offset: -2px;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.btn-cover {
+  background: var(--cover);
+  color: var(--on-cover);
+}
+.btn-light {
+  background: rgba(255, 247, 235, 0.18);
+  color: var(--on-cover);
+}
+.btn-soft {
+  background: var(--fill);
+  color: var(--ink);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + var(--safe-b));
+  transform: translateX(-50%) translateY(16px);
+  background: var(--cover);
+  color: var(--on-cover);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 50;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <h1 class="brand-name">나침반</h1>
+      <span class="brand-season">🧭 우리의 독서 방향</span>
+    </div>
+    <div class="mode-pill" role="group" aria-label="보기 모드">
+      <button type="button" class="mode-btn" id="btnMember" aria-pressed="true">회원</button>
+      <button type="button" class="mode-btn" id="btnMaster" aria-pressed="false">마스터</button>
+    </div>
+  </div>
+  <nav class="bookmarks" role="tablist">
+    <button type="button" class="bm" role="tab" data-tab="book" aria-selected="true">📖 펼쳐진 책</button>
+    <button type="button" class="bm" role="tab" data-tab="notes" aria-selected="false">🔖 밑줄과 생각</button>
+    <button type="button" class="bm" role="tab" data-tab="compass" aria-selected="false">🧭 독서 나침반</button>
+    <button type="button" class="bm" role="tab" data-tab="family" aria-selected="false">🦊 서재 식구들</button>
+  </nav>
+</header>
+
+<main class="main" id="app"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const DEFAULT_BOOK = {
+    title: "우리가 빛의 속도로 갈 수 없다면",
+    author: "김초엽",
+    picker: "정서연",
+    reason: "짧은 단편들이라 바쁜 일상 속에서도 부담 없이 읽고, 각자 마음에 남는 장면을 깊게 나눌 수 있어서 골랐어요.",
+    date: "다음 모임 일정 조율 중",
+    place: "달빛서재",
+    notice: "모임에 오시기 전 가장 인상 깊었던 한 문장만 기억해 오시면 충분해요.",
+    questions: [
+      "수록작 중 가장 오래 마음이 머물렀던 장면은 무엇인가요?",
+      "작품 속 인물처럼 시대가 바뀌어도 끝내 포기하고 싶지 않은 가치가 있나요?",
+      "이 책을 가까운 사람 한 명에게 권한다면 어떤 한 마디를 덧붙이고 싶나요?"
+    ]
+  };
+
+  const DEFAULT_INSIGHT = {
+    book: "채식주의자 — 한강",
+    lesson: "타인의 시선과 규칙에 맞추기 위해 내면의 목소리를 누르다 보면 결국 자기 자신과 멀어집니다.",
+    intent: "작가는 침묵과 거부를 통해 개인이 가족·사회 구조 속에서 겪는 균열을 극단적으로 드러냅니다.",
+    forUs: "우리 모임에서는 누군가의 선택을 쉽게 판단하기보다, 그 말 이면의 맥락을 먼저 듣는 연습으로 이어졌어요."
+  };
+
+  const DEFAULT_MEMBERS = [
+    { id: "m1", name: "김병오", attend: 4, streak: 4, desc: "책 속 메시지를 일상 행동으로 바로 옮겨 보는 실천형 독자예요.", traits: { psy: 74, soc: 35, quo: 62, app: 78 } },
+    { id: "m2", name: "정서연", attend: 7, streak: 7, desc: "작가의 어휘와 문장의 결을 섬세하게 건져 올리는 시선을 가졌어요.", traits: { psy: 48, soc: 30, quo: 88, app: 34 } },
+    { id: "m3", name: "오하람", attend: 5, streak: 2, desc: "인물 개인을 넘어 가족·제도·사회적 배경을 넓게 짚어내요.", traits: { psy: 32, soc: 86, quo: 38, app: 45 } },
+    { id: "m4", name: "한지우", attend: 2, streak: 2, desc: "등장인물의 감정에 솔직하게 공감하며 자신의 언어를 찾아가고 있어요.", traits: { psy: 80, soc: 28, quo: 55, app: 66 } },
+    { id: "m5", name: "임도현", attend: 9, streak: 9, desc: "인물의 내면과 사소한 습관에서 숨은 동기를 읽어내는 힘이 커요.", traits: { psy: 85, soc: 26, quo: 42, app: 52 } },
+    { id: "m6", name: "배유진", attend: 6, streak: 3, desc: "사회적 관계와 개인의 감정이 만나는 지점을 묵직하게 짚어요.", traits: { psy: 60, soc: 82, quo: 35, app: 58 } }
+  ];
+
+  // 9회 시즌(27년 3~11월 월 1회) 누적 출석 자동 진화
+  function getLevel(attend) {
+    if (attend >= 9) return { emoji: "🐯", animal: "백호", title: "서재의 길잡이 (9회 완주)" };
+    if (attend >= 7) return { emoji: "🦉", animal: "부엉이", title: "문장 수집가 (7~8회)" };
+    if (attend >= 5) return { emoji: "🦦", animal: "수달", title: "꾸준한 질문가 (5~6회)" };
+    if (attend >= 3) return { emoji: "🦊", animal: "여우", title: "호기심 독자 (3~4회)" };
+    if (attend >= 1) return { emoji: "🦌", animal: "아기 사슴", title: "새싹 독자 (1~2회)" };
+    return { emoji: "🌱", animal: "새싹", title: "첫 모임 대기" };
+  }
+
+  function getStreakBadge(streak) {
+    if (streak >= 9) return "👑 9회 전참 달성";
+    if (streak >= 6) return "🔥 6연속 이상 완주 중";
+    if (streak >= 3) return "🍂 3연속 개근 보너스";
+    return null;
+  }
+
+  const DEFAULT_SPEECHES = [
+    { id: "s1", memberId: "m1", date: "2026-11-19", book: "채식주의자", title: "영혜의 침묵을 읽는 법", body: "세상이 요구하는 말을 끝까지 거부한 사람의 내면이 오히려 가장 또렷하게 보였어요. 거부가 곧 자기 방어이자 마지막 자존심처럼 읽혔습니다." },
+    { id: "s2", memberId: "m1", date: "2026-10-15", book: "불편한 편의점", title: "편의점 앞에서 나를 돌아보기", body: "책에서 얻은 걸 일상에서 한 번만 시도해 보는 게 제 독서 습관이에요. 계산할 때 점원의 이름을 한 번씩 불러 보려 합니다." },
+    { id: "s3", memberId: "m2", date: "2026-11-19", book: "채식주의자", title: "단어가 사람을 어떻게 자르는가", body: "한강의 문장은 형용사를 아껴 쓰면서도 리듬이 남습니다. 표현을 수집하는 일은 결국 세상을 감각하는 어휘를 늘리는 일이에요." },
+    { id: "s4", memberId: "m3", date: "2026-11-19", book: "채식주의자", title: "가족이라는 제도 안의 권력", body: "이 소설의 폭력은 개인의 광기가 아니라 가족이라는 제도가 작동하는 방식에서 나옵니다. 사회가 어떤 규칙으로 소수자를 만드는지 생각하게 됐어요." },
+    { id: "s5", memberId: "m4", date: "2026-12-03", book: "아몬드", title: "감정을 배우는 중입니다", body: "윤재가 감정을 배워 가는 과정이 제 상황과 비슷했어요. 하루에 한 번 내 기분을 한 단어로 적어 보려 합니다." },
+    { id: "s6", memberId: "m5", date: "2026-10-15", book: "불편한 편의점", title: "독고의 외로움", body: "사람의 성격은 큰 사건이 아니라 사소한 습관에서 드러난다는 생각을 했습니다. 독고의 침묵이 관계를 맺는 방식이라 좋았어요." },
+    { id: "s7", memberId: "m6", date: "2026-12-03", book: "아몬드", title: "공감은 능력인가 의무인가", body: "우리 사회가 공감을 자원처럼 소비한다는 생각이 들었어요. 사랑이라는 이름의 기대가 얼마나 무거운지 이야기해 보고 싶습니다." }
+  ];
+
+  function readJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch { return fallback; }
+  }
+  function writeJSON(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+  }
+
+  let role = sessionStorage.getItem("mb.role") || "member";
+  let tab = sessionStorage.getItem("mb.tab") || "book";
+  let selectedMemberId = sessionStorage.getItem("mb.member") || "m1";
+  let qIdx = 0;
+  let remindClosed = sessionStorage.getItem("mb.remind") === "1";
+
+  function getBook() { return { ...DEFAULT_BOOK, ...readJSON("mb.book", {}) }; }
+  function getInsight() { return readJSON("mb.insight", DEFAULT_INSIGHT); }
+  function getMembers() { return readJSON("mb.members", DEFAULT_MEMBERS); }
+  function getSpeeches() { return readJSON("mb.speeches", DEFAULT_SPEECHES); }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._id);
+    t._id = setTimeout(() => t.classList.remove("show"), 2000);
+  }
+
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  // 1. 📖 펼쳐진 책
+  function renderBookTab(root) {
+    const book = getBook();
+
+    if (!remindClosed) {
+      const rib = el("div", "ribbon");
+      rib.appendChild(el("span", "ribbon-txt", "🍁 오늘도 10분, 책갈피 꽂힌 곳부터 펼쳐볼까요?"));
+      const x = el("button", "ribbon-x", "×");
+      x.type = "button";
+      x.setAttribute("aria-label", "알림 닫기");
+      x.onclick = () => {
+        remindClosed = true;
+        sessionStorage.setItem("mb.remind", "1");
+        render();
+      };
+      rib.appendChild(x);
+      root.appendChild(rib);
+    }
+
+    // 양장본 책 표지 히어로
+    const cover = el("section", "book-cover");
+    cover.appendChild(el("span", "book-tag", "이번 모임의 책"));
+    const titleWrap = el("div");
+    titleWrap.appendChild(el("h2", "book-title", book.title));
+    titleWrap.appendChild(el("p", "book-author", `${book.author} 지음`));
+    cover.appendChild(titleWrap);
+
+    const meta = el("div", "book-meta");
+    [
+      ["선정한 사람", book.picker],
+      ["선정 이유", book.reason]
+    ].forEach(([k, v]) => {
+      if (!v) return;
+      const r = el("div", "book-meta-row");
+      r.appendChild(el("span", "book-meta-k", k));
+      r.appendChild(el("span", "book-meta-v", v));
+      meta.appendChild(r);
+    });
+    cover.appendChild(meta);
+
+    if (role === "master") {
+      const row = el("div", "btn-row");
+      const a = el("button", "btn btn-light", "채팅으로 새 책만 알려주기");
+      a.type = "button";
+      a.onclick = () => showToast("피클 앱 채팅에서 힘찬에게 말씀해 주세요!");
+      row.appendChild(a);
+      cover.appendChild(row);
+    }
+    root.appendChild(cover);
+
+    // 다음 모임 시간과 장소 안내
+    const meetSheet = el("section", "sheet");
+    meetSheet.appendChild(el("span", "sheet-label", "다음 모임 시간 · 장소"));
+    [
+      ["모임 일시", book.date || "일정 조율 중"],
+      ["모임 장소", book.place || "장소 미정"],
+      ["모임 안내", book.notice]
+    ].forEach(([k, v]) => {
+      if (!v) return;
+      const b = el("div", "block");
+      b.appendChild(el("span", "block-k", k));
+      b.appendChild(el("p", "block-v", v));
+      meetSheet.appendChild(b);
+    });
+    root.appendChild(meetSheet);
+
+    // 마스터 편집
+    if (role === "master") {
+      const edit = el("section", "sheet");
+      edit.appendChild(el("span", "sheet-label", "마스터 · 책 정보 직접 수정"));
+      const fTitle = makeInput("책 제목", book.title);
+      const fAuthor = makeInput("저자", book.author);
+      const fPicker = makeInput("선정한 사람", book.picker);
+      const fReason = makeTextarea("선정 이유", book.reason);
+      const fDate = makeInput("모임 일시", book.date);
+      const fPlace = makeInput("모임 장소", book.place);
+      const fNotice = makeTextarea("안내 문구", book.notice);
+      [fTitle.wrap, fAuthor.wrap, fPicker.wrap, fReason.wrap, fDate.wrap, fPlace.wrap, fNotice.wrap]
+        .forEach(w => edit.appendChild(w));
+      const saveBtn = el("button", "btn btn-cover", "저장하기");
+      saveBtn.type = "button";
+      saveBtn.onclick = () => {
+        writeJSON("mb.book", {
+          ...book,
+          title: fTitle.input.value.trim() || DEFAULT_BOOK.title,
+          author: fAuthor.input.value.trim(),
+          picker: fPicker.input.value.trim(),
+          reason: fReason.input.value.trim(),
+          date: fDate.input.value.trim(),
+          place: fPlace.input.value.trim(),
+          notice: fNotice.input.value.trim()
+        });
+        showToast("모임 책 정보를 저장했어요");
+        render();
+      };
+      edit.appendChild(saveBtn);
+      root.appendChild(edit);
+    }
+  }
+
+  // 2. 🔖 밑줄과 생각 (모임 발언 아카이브 + 책 인사이트)
+  function renderNotesTab(root) {
+    const insight = getInsight();
+    const members = getMembers();
+    const speeches = getSpeeches();
+    const nameOf = id => (members.find(m => m.id === id) || {}).name || "회원";
+
+    // 모임 후 책 인사이트
+    const ins = el("section", "sheet");
+    ins.appendChild(el("span", "sheet-label", `모임 후 책 인사이트 · ${insight.book}`));
+    [
+      ["책의 핵심 교훈", insight.lesson],
+      ["작가의 의도", insight.intent],
+      ["지금 우리에게 좋은 점", insight.forUs]
+    ].forEach(([k, v]) => {
+      const b = el("div", "block");
+      b.appendChild(el("span", "block-k", k));
+      b.appendChild(el("p", "block-v", v));
+      ins.appendChild(b);
+    });
+    root.appendChild(ins);
+
+    // 멤버별 발언 필터 + 아카이브
+    const spSheet = el("section", "sheet");
+    spSheet.appendChild(el("span", "sheet-label", "모임에서 우리가 남긴 말"));
+
+    const chips = el("div", "chips");
+    const allChip = el("button", "chip", "전체");
+    allChip.type = "button";
+    allChip.setAttribute("aria-selected", String(selectedMemberId === "all"));
+    allChip.onclick = () => { selectedMemberId = "all"; sessionStorage.setItem("mb.member", "all"); render(); };
+    chips.appendChild(allChip);
+
+    members.forEach(m => {
+      const c = el("button", "chip", m.name);
+      c.type = "button";
+      c.setAttribute("aria-selected", String(selectedMemberId === m.id));
+      c.onclick = () => { selectedMemberId = m.id; sessionStorage.setItem("mb.member", m.id); render(); };
+      chips.appendChild(c);
+    });
+    spSheet.appendChild(chips);
+
+    const filtered = selectedMemberId === "all"
+      ? speeches
+      : speeches.filter(s => s.memberId === selectedMemberId);
+
+    if (filtered.length === 0) {
+      spSheet.appendChild(el("p", "muted", "아직 기록된 발언이 없어요. 모임 후 자동으로 채워집니다."));
+    } else {
+      filtered.forEach(s => {
+        const b = el("div", "block");
+        b.appendChild(el("span", "block-k", `${nameOf(s.memberId)} · ${s.book} (${s.date})`));
+        b.appendChild(el("div", "block-title", s.title));
+        b.appendChild(el("p", "block-v", s.body));
+        spSheet.appendChild(b);
+      });
+    }
+
+    if (role === "master") {
+      const row = el("div", "btn-row");
+      const a = el("button", "btn btn-cover", "모임 녹음·메모로 자동 기록 요청");
+      a.type = "button";
+      a.onclick = () => showToast("피클 앱 채팅에서 힘찬에게 말씀해 주세요!");
+      row.appendChild(a);
+      spSheet.appendChild(row);
+    }
+    root.appendChild(spSheet);
+  }
+
+  // 3. 🧭 독서 나침반 (4축 다이아몬드 SVG 시각화)
+  function renderCompassTab(root) {
+    const members = getMembers();
+    const curId = selectedMemberId === "all" ? members[0].id : selectedMemberId;
+    const cur = members.find(m => m.id === curId) || members[0];
+
+    const chips = el("div", "chips");
+    members.forEach(m => {
+      const lv = getLevel(m.attend);
+      const c = el("button", "chip", `${lv.emoji} ${m.name}`);
+      c.type = "button";
+      c.setAttribute("aria-selected", String(m.id === cur.id));
+      c.onclick = () => { selectedMemberId = m.id; sessionStorage.setItem("mb.member", m.id); render(); };
+      chips.appendChild(c);
+    });
+    root.appendChild(chips);
+
+    const curLv = getLevel(cur.attend);
+    const sheet = el("section", "sheet");
+    sheet.appendChild(el("span", "sheet-label", `${cur.name}님의 독서 나침반`));
+    sheet.appendChild(el("h2", "sheet-title", `${curLv.emoji} ${curLv.animal} · ${curLv.title}`));
+    sheet.appendChild(el("p", "muted", cur.desc));
+
+    const wrap = el("div", "compass-wrap");
+    wrap.appendChild(buildRadarSVG(cur.traits));
+
+    const legend = el("div", "legend-grid");
+    [
+      ["인물·심리", cur.traits.psy],
+      ["사회·구조", cur.traits.soc],
+      ["문장·표현", cur.traits.quo],
+      ["일상·실천", cur.traits.app]
+    ].forEach(([lbl, val]) => {
+      const item = el("div", "legend-item");
+      item.appendChild(el("span", "", lbl));
+      item.appendChild(el("span", "legend-val", `${val}%`));
+      legend.appendChild(item);
+    });
+    wrap.appendChild(legend);
+    sheet.appendChild(wrap);
+    root.appendChild(sheet);
+  }
+
+  function buildRadarSVG(traits) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 260 220");
+    svg.setAttribute("class", "compass-svg");
+
+    const cx = 130, cy = 110, rMax = 72;
+    const makePoly = (pts, fill, stroke, op) => {
+      const p = document.createElementNS(ns, "polygon");
+      p.setAttribute("points", pts.map(pt => pt.join(",")).join(" "));
+      p.setAttribute("fill", fill);
+      if (stroke) p.setAttribute("stroke", stroke);
+      if (op !== undefined) p.setAttribute("fill-opacity", op);
+      return p;
+    };
+
+    // Grid rings
+    [0.33, 0.66, 1].forEach(k => {
+      const r = rMax * k;
+      svg.appendChild(makePoly(
+        [[cx, cy - r], [cx + r, cy], [cx, cy + r], [cx - r, cy]],
+        "none", "currentColor", 0
+      ));
+      svg.lastChild.setAttribute("stroke-opacity", "0.14");
+      svg.lastChild.setAttribute("stroke-width", "1");
+    });
+
+    // Axes lines
+    [[cx, cy - rMax, cx, cy + rMax], [cx - rMax, cy, cx + rMax, cy]].forEach(([x1, y1, x2, y2]) => {
+      const line = document.createElementNS(ns, "line");
+      line.setAttribute("x1", x1); line.setAttribute("y1", y1);
+      line.setAttribute("x2", x2); line.setAttribute("y2", y2);
+      line.setAttribute("stroke", "currentColor");
+      line.setAttribute("stroke-opacity", "0.14");
+      svg.appendChild(line);
+    });
+
+    // Data polygon
+    const pts = [
+      [cx, cy - rMax * (traits.psy / 100)],
+      [cx + rMax * (traits.soc / 100), cy],
+      [cx, cy + rMax * (traits.quo / 100)],
+      [cx - rMax * (traits.app / 100), cy]
+    ];
+    const dataPoly = makePoly(pts, "var(--cover)", "var(--cover)", "0.26");
+    dataPoly.setAttribute("stroke-width", "2.5");
+    svg.appendChild(dataPoly);
+
+    // Dots
+    pts.forEach(([x, y]) => {
+      const c = document.createElementNS(ns, "circle");
+      c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", "4.5");
+      c.setAttribute("fill", "var(--cover)");
+      svg.appendChild(c);
+    });
+
+    // Labels
+    [
+      [cx, cy - rMax - 12, "인물·심리", "middle"],
+      [cx + rMax + 10, cy + 4, "사회·구조", "start"],
+      [cx, cy + rMax + 20, "문장·표현", "middle"],
+      [cx - rMax - 10, cy + 4, "일상·실천", "end"]
+    ].forEach(([x, y, txt, anchor]) => {
+      const t = document.createElementNS(ns, "text");
+      t.setAttribute("x", x); t.setAttribute("y", y);
+      t.setAttribute("text-anchor", anchor);
+      t.setAttribute("fill", "currentColor");
+      t.setAttribute("font-size", "12");
+      t.setAttribute("font-weight", "700");
+      t.textContent = txt;
+      svg.appendChild(t);
+    });
+
+    return svg;
+  }
+
+  // 4. 🦊 서재 식구들
+  function renderFamilyTab(root) {
+    const members = getMembers();
+
+    const guide = el("section", "sheet");
+    guide.appendChild(el("span", "sheet-label", "27년 3~11월 시즌 진화 기준 (월 1회 · 총 9회)"));
+    guide.appendChild(el("p", "muted", "🦌 1~2회 아기 사슴 → 🦊 3~4회 여우 → 🦦 5~6회 수달 → 🦉 7~8회 부엉이 → 🐯 9회 백호 (3회 이상 연속 출석 시 개근 뱃지)"));
+    root.appendChild(guide);
+
+    members.forEach(m => {
+      const lv = getLevel(m.attend);
+      const badge = getStreakBadge(m.streak);
+      const card = el("section", "member-card");
+      const top = el("div", "member-top");
+      top.appendChild(el("div", "member-badge", lv.emoji));
+
+      const info = el("div", "member-title-wrap");
+      info.appendChild(el("div", "member-name", `${m.name} · ${lv.animal}`));
+      info.appendChild(el("div", "member-sub", lv.title));
+      top.appendChild(info);
+      card.appendChild(top);
+
+      const stamps = el("div", "stamps");
+      stamps.appendChild(el("span", "stamp", `📚 누적 ${m.attend} / 9회`));
+      stamps.appendChild(el("span", "stamp", `연속 ${m.streak}회`));
+      if (badge) stamps.appendChild(el("span", "stamp", badge));
+      card.appendChild(stamps);
+
+      if (role === "master") {
+        const row = el("div", "btn-row");
+        const btn = el("button", "btn btn-cover", "오늘 출석 +1");
+        btn.type = "button";
+        btn.onclick = () => {
+          const prevLv = lv.animal;
+          const updated = getMembers().map(x =>
+            x.id === m.id ? { ...x, attend: x.attend + 1, streak: x.streak + 1 } : x
+          );
+          writeJSON("mb.members", updated);
+          const nextLv = getLevel(m.attend + 1);
+          showToast(nextLv.animal !== prevLv
+            ? `${m.name}님이 '${nextLv.animal}'로 진화했어요!`
+            : `${m.name}님 출석을 기록했어요`);
+          render();
+        };
+        const absBtn = el("button", "btn btn-soft", "결석(연속 초기화)");
+        absBtn.type = "button";
+        absBtn.onclick = () => {
+          const updated = getMembers().map(x =>
+            x.id === m.id ? { ...x, streak: 0 } : x
+          );
+          writeJSON("mb.members", updated);
+          showToast(`${m.name}님 연속 기록이 초기화됐어요`);
+          render();
+        };
+        row.appendChild(btn);
+        row.appendChild(absBtn);
+        card.appendChild(row);
+      }
+      root.appendChild(card);
+    });
+  }
+
+  function makeInput(labelText, val) {
+    const wrap = el("div", "field");
+    wrap.appendChild(el("label", "", labelText));
+    const input = el("input", "input");
+    input.type = "text";
+    input.value = val || "";
+    wrap.appendChild(input);
+    return { wrap, input };
+  }
+
+  function makeTextarea(labelText, val) {
+    const wrap = el("div", "field");
+    wrap.appendChild(el("label", "", labelText));
+    const input = el("textarea", "textarea");
+    input.value = val || "";
+    wrap.appendChild(input);
+    return { wrap, input };
+  }
+
+  function render() {
+    document.getElementById("btnMember").setAttribute("aria-pressed", String(role === "member"));
+    document.getElementById("btnMaster").setAttribute("aria-pressed", String(role === "master"));
+    document.querySelectorAll(".bm").forEach(b => {
+      b.setAttribute("aria-selected", String(b.dataset.tab === tab));
+    });
+
+    const app = document.getElementById("app");
+    app.textContent = "";
+    if (tab === "book") renderBookTab(app);
+    else if (tab === "notes") renderNotesTab(app);
+    else if (tab === "compass") renderCompassTab(app);
+    else renderFamilyTab(app);
+  }
+
+  document.getElementById("btnMember").onclick = () => {
+    role = "member";
+    sessionStorage.setItem("mb.role", role);
+    render();
+  };
+  document.getElementById("btnMaster").onclick = () => {
+    role = "master";
+    sessionStorage.setItem("mb.role", role);
+    render();
+  };
+  document.querySelectorAll(".bm").forEach(b => {
+    b.onclick = () => {
+      tab = b.dataset.tab;
+      sessionStorage.setItem("mb.tab", tab);
+      render();
+    };
+  });
+
+  render();
+})();
+</script>
+<script>
+// PWA 서비스 워커 등록 (오프라인 캐시 + 홈 화면 설치)
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
